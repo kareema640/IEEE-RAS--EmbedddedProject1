@@ -23,4 +23,12 @@ typedef struct
 
 Vehicle_Name Vehicles[MAX_SLOTS];
 
+//Function Prototypes
+void edit_vehicle(int id);
+void remove_vehicle(int id);
+void assign_slot(int id);
+float calculate_fees(int id);
+
+
+
 #endif
