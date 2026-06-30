@@ -1,11 +1,20 @@
 #ifndef FUNCTIONS_H
 #define FUNCTIONS_H
 
+#include <time.h>
+#include <stdio.h>
+
+//Max Variables Limit
 #define MAX_SLOTS 50
+#define MAX_INPUT_SIZE 30
+#define MAX_ID_NUMBER 1000
 
 //Parking Slots Status
-int Parking_Slots[MAX_SLOTS] = {0};
-int Count_Vehicles = 0;
+int Parking_Slots[MAX_SLOTS];
+int Count_Vehicles;
+int Vehicle_Number;
+
+FILE *Data_File;
 
 //Struct for Vehicle information
 typedef struct
@@ -13,20 +22,24 @@ typedef struct
     int ID;
     int Slot_Number;
     int Parking_Status;
-    string color;
-    string Owner_Name;
-    string Plate_Number;
-    string Vehicle_Type;
+    char Owner_Name[MAX_INPUT_SIZE];
+    char Plate_Number[MAX_INPUT_SIZE];
+    char Vehicle_Type[MAX_INPUT_SIZE];
+    char Vehicle_Color[MAX_INPUT_SIZE];
     
-    time_t Entry_Time = time(NULL);
-}Vehicle_Name;
+    time_t Entry_Time;
+}Vehicle_Data;
 
-Vehicle_Name Vehicles[MAX_SLOTS];
+Vehicle_Data Vehicles[MAX_SLOTS];
 
 //Function Prototypes
-void edit_vehicle(int id);
+void save_data();
+void load_data();
+void add_vehicle();
+void Print_Vehicle_Data();
+void edit_vehicle();
 void remove_vehicle(int id);
-void assign_slot(int id);
+void assign_slot(int id, char name[]);
 float calculate_fees(int id);
 
 
