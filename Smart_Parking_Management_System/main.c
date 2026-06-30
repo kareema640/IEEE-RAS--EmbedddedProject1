@@ -57,7 +57,13 @@ int main()
             case 3 :
                 Print_Vehicle_Data();
                 break;
-        }
+
+
+
+
+
+   
+     }
 
     }
 
@@ -100,6 +106,13 @@ switch(op)
         scanf("%d", &id_fees);
         calculate_fees(id_fees);
         break;
+
+          case 5 :  
+                 display_Parking_overview();
+                 break; 
+            case 6 :  
+                 Search_about_vehicle();
+                 break;    
       }
       }
     */

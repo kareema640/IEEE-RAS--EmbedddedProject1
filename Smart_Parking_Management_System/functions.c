@@ -276,6 +276,308 @@ void calculate_fees(int id) {
   }
   printf("Vehicle not found!\n");
 }
+
+
+
+
+//Displays an overview of the parking lot, including total slots, occupied slots, available slots, and occupancy percentage.
+void display_parking_overview() {
+    int occupied_count = 0;
+    int total_slots = MAX_SLOTS; 
+
+    for (int i = 0; i < Count_Vehicles; i++) {
+        if (Vehicles[i].Parking_Status == 1) {
+            occupied_count++;
+        }
+    }
+
+    printf("\n=== Parking Overview ===\n");
+    printf("Total slots: %d\n", total_slots);
+    printf("Occupied slots: %d\n", occupied_count);
+    printf("Available slots: %d\n", total_slots - occupied_count);
+    printf("Occupancy percentage: %.2f%%\n", ((float)occupied_count / total_slots) * 100);
+    printf("========================\n");
+}
+
+
+
+
+//Searches about vehicle .
+void search_about_vehicle() {
+    char search_input[50];
+    int found = 0;
+
+    printf("Enter Vehicle ID or Plate Number to search: ");
+    fgets(search_input, sizeof(search_input), stdin);
+    search_input[strcspn(search_input, "\n")] = 0;
+
+    for (int i = 0; i < Count_Vehicles ; i++) {
+        if (atoi(search_input) == Vehicles[i].Id || strcmp(search_input, vehicles[i].plate_number) == 0) {
+            printf("Vehicle Found!\n");
+            print_Vehicle_Data(Vehicles[i]);
+            found = 1;
+            break;
+        }
+    }
+
+    if (!found) {
+        printf("Vehicle not found.\n");
+    }
+}
+
+
 */
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//Displays an overview of the parking lot, including total slots, occupied slots, available slots, and occupancy percentage.
+void display_parking_overview() {
+    int occupied_count = 0;
+    int total_slots = MAX_SLOTS; 
+
+    for (int i = 0; i < Count_Vehicles; i++) {
+        if (Vehicles[i].Parking_Status == 1) {
+            occupied_count++;
+        }
+    }
+
+    printf("\n=== Parking Overview ===\n");
+    printf("Total slots: %d\n", total_slots);
+    printf("Occupied slots: %d\n", occupied_count);
+    printf("Available slots: %d\n", total_slots - occupied_count);
+    printf("Occupancy percentage: %.2f%%\n", ((float)occupied_count / total_slots) * 100);
+    printf("========================\n");
+}
+
+
+
+
+//Searches about vehicle .
+void search_about_vehicle() {
+    char search_input[50];
+    int found = 0;
+
+    printf("Enter Vehicle ID or Plate Number to search: ");
+    fgets(search_input, sizeof(search_input), stdin);
+    search_input[strcspn(search_input, "\n")] = 0;
+
+    for (int i = 0; i < Count_Vehicles ; i++) {
+        if (atoi(search_input) == Vehicles[i].Id || strcmp(search_input, vehicles[i].plate_number) == 0) {
+            printf("Vehicle Found!\n");
+            print_Vehicle_Data(Vehicles[i]);
+            found = 1;
+            break;
+        }
+    }
+
+    if (!found) {
+        printf("Vehicle not found.\n");
+    }
+}
