@@ -38,10 +38,48 @@ void load_data();
 void add_vehicle();
 void Print_Vehicle_Data();
 void edit_vehicle();
-void remove_vehicle(int id);
-void assign_slot(int id, char name[]);
-float calculate_fees(int id);
+void remove_vehicle();
+void assign_slot();
+float calculate_fees();
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+void display_parking_overview();
+void search_about_vehicle ();
 
 #endif
