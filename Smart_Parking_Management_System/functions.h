@@ -38,16 +38,14 @@ Vehicle_Data Vehicles[MAX_VEHICLES];
 //Function Prototypes
 void save_data();
 void load_data();
-void remove_vehicle();
 void assign_slot();
 void add_vehicle();
-void Print_Vehicle_Data();
-void display_parking_overview();
 void edit_vehicle();
-void calculate_fees();
 void release_slot();
+void remove_vehicle();
+void calculate_fees();
+void Print_Vehicle_Data();
+void search_about_vehicle ();
+void display_parking_overview();
 
 #endif
-
-//void display_parking_overview();
-//void search_about_vehicle ();

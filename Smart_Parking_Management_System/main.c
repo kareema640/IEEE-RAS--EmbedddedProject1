@@ -42,13 +42,6 @@ int main()
         fgets(buffer , sizeof(buffer) , stdin);
         op = atoi(buffer);
 
-        if(op < 1 || op > 9)
-        {
-            printf("\nInvalid Inputs!!\nWe have only 9 Operations!!\n");
-            save_data();
-            return 0;
-        }
-
         switch(op)
         {
             case 1 :
@@ -72,9 +65,18 @@ int main()
             case 7 :
                 display_parking_overview();
                 break;
+            case 8 :
+                search_about_vehicle ();
+                break;
             case 9 :
                 calculate_fees();
                 break;
+            default : 
+            {
+                printf("\nInvalid Inputs!!\nWe have only 9 Operations!!\n");
+                save_data();
+                return 0;
+            }
         }
 
     }
@@ -82,48 +84,3 @@ int main()
     save_data();
     return 0;
 }
-
-/*
-switch(op) 
-      {
-      case 2:
-        printf("Enter the ID of the vehicle to edit: ");
-        int id_to_edit;
-        scanf("%d", &id_to_edit);
-        edit_vehicle(id_to_edit);
-        break;
-
-      case 4:
-        printf("Enter the ID of the vehicle to remove: ");
-        int id_to_remove;
-        scanf("%d", &id_to_remove);
-        remove_vehicle(id_to_remove);
-        break;
-
-      case 5: 
-      {
-        int id;
-        char name[50];
-        printf("Enter Vehicle ID: ");
-        scanf("%d", &id);
-        printf("Enter Owner Name: ");
-        scanf("%s", name);
-        assign_slot(id, name);
-        break;
-
-      case 7:
-        printf("Enter Vehicle ID to calculate fees: ");
-        int id_fees;
-        scanf("%d", &id_fees);
-        calculate_fees(id_fees);
-        break;
-
-          case 5 :  
-                 display_Parking_overview();
-                 break; 
-            case 6 :  
-                 Search_about_vehicle();
-                 break;    
-      }
-      }
-    */

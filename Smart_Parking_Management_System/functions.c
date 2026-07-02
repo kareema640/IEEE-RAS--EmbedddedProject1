@@ -70,12 +70,10 @@ void load_data()
 void assign_slot()
 {
     int id;
-    int available_slot;
+    int vehicle_slot;
+    int vehicle_place;
+    int found_id = 0;
     char buffer[MAX_INPUT_SIZE];
-
-    printf("Enter Your ID : ");
-    fgets(buffer , sizeof(buffer) , stdin);
-    id = atoi(buffer);
 
     if(Count_Vehicles_Parked >= MAX_SLOTS)
     {
@@ -83,32 +81,73 @@ void assign_slot()
         return;
     }
 
-    for(int i = 0 ; i < MAX_SLOTS ; i++)
-    {
-        if(Parking_Slots[i] == 0)
-        {
-            Parking_Slots[i] = 1;
-            available_slot = i + 1;
-            break;
-        }
-    }
+    printf("Enter Your ID : ");
+    fgets(buffer , sizeof(buffer) , stdin);
+    id = atoi(buffer);
 
     for(int i = 0 ; i < MAX_VEHICLES ; i++)
     {
         if(Vehicles[i].ID == id)
         {
-            Vehicles[i].Parking_Status = 1;
-            Vehicles[i].Slot_Number = available_slot;
-            Vehicles[i].Entry_Time = time(NULL);
+            vehicle_place = i;
+            found_id = 1;
+        }
+    }
 
-            Count_Vehicles_Parked++;
+    if(!found_id)
+    {
+        printf("Your Car is not existed.\n");
+        return;
+    }
 
-            printf("Vehicle Parked successfully!\n");
+    if(Vehicles[vehicle_place].Parking_Status)
+    {
+        printf("Your Car is already Parked.\n");
+        return;
+    }
+
+    printf("\n======================Available Slots====================\n");
+    for(int i = 0 ; i < MAX_SLOTS ; i++)
+    {
+        if(Parking_Slots[i] == 0)
+        {
+            printf("%d ", i + 1);
+        }
+
+        if(i % 15 == 0 && i)
+        {
+            printf("\n");
+        }
+    }
+    printf("\n_________________________________________________________\n");
+    printf("Choose the place : ");
+
+    fgets(buffer , sizeof(buffer) , stdin);
+    vehicle_slot = atoi(buffer);
+
+    if(vehicle_slot > MAX_SLOTS)
+    {
+        printf("The slot number %d is not exised.\n" , vehicle_slot);
+        return;
+    }
+
+    for(int i = 0 ; i < MAX_SLOTS ; i++)
+    {
+        if(Parking_Slots[vehicle_slot - 1] == 1)
+        {
+            printf("Sorry!!\nThis Place is not available.\n");
             return;
         }
     }
 
-    printf("Your Car is not existed.\n");
+    Parking_Slots[vehicle_slot - 1] = 1;
+    Vehicles[vehicle_place].Parking_Status = 1;
+    Vehicles[vehicle_place].Slot_Number = vehicle_slot;
+    Vehicles[vehicle_place].Entry_Time = time(NULL);
+
+    Count_Vehicles_Parked++;
+
+    printf("Vehicle Parked successfully!\n");
 }
 
 //Releases a specific parking slot and marks it as available.
@@ -416,131 +455,89 @@ void display_parking_overview()
     printf("________________________________________\n");
 }
 
-/*
+//Searches for a vehicle in the system using different methods.
 void search_about_vehicle() 
 {
-    char search_input[50];
-    int found = 0;
+    int id;
+    int method_number;
+    char plate_number[MAX_INPUT_SIZE];
+    char owner_name[MAX_INPUT_SIZE];
+    char buffer[MAX_INPUT_SIZE];
 
-    printf("Enter Vehicle ID or Plate Number to search: ");
-    fgets(search_input, sizeof(search_input), stdin);
-    search_input[strcspn(search_input, "\n")] = 0;
+    printf("\n\tVehicle Search System\n");
+    printf("_____________________________________\n");
+    printf("1. Search Using Id.\n");
+    printf("2. Search Using Plate Number.\n");
+    printf("3. Search Using Owner Name.\n");
 
-    for (int i = 0; i < Count_Vehicles ; i++) 
+    printf("\nEnter The Number of Search Method : ");
+    fgets(buffer , sizeof(buffer) , stdin);
+    method_number = atoi(buffer);
+
+    switch(method_number)
     {
-        if (atoi(search_input) == Vehicles[i].Id || strcmp(search_input, vehicles[i].plate_number) == 0) 
+        case 1 :
         {
-            printf("Vehicle Found!\n");
-            print_Vehicle_Data(Vehicles[i]);
-            found = 1;
+            printf("Enter Your ID : ");
+            fgets(buffer , sizeof(buffer) , stdin);
+            id = atoi(buffer);
+
+            if(id < 1 || id > MAX_ID_NUMBER)
+            {
+                printf("Invalid ID!!\nID shouldn't be more than %d\n" , MAX_ID_NUMBER);
+                return;
+            }
+
+            for(int i = 0 ; i < MAX_VEHICLES ; i++)
+            {
+                if(Vehicles[i].ID == id)
+                {
+                    printf("Vehicle found in the System.\n");
+                    return;
+                }
+            }
+            
+            printf("Vehicle not found in the System.\n");
+            break;
+        }
+        case 2 :
+        {
+            printf("Enter Your Plate Number : ");
+            fgets(plate_number , sizeof(buffer) , stdin);
+
+            for(int i = 0 ; i < MAX_VEHICLES ; i++)
+            {
+                if(strcmp(Vehicles[i].Plate_Number, plate_number) == 0)
+                {
+                    printf("Vehicle found in the System.\n");
+                    return;
+                }
+            }
+            
+            printf("Vehicle not found in the System.\n");
+            break;
+        }
+        case 3 :
+        {
+            printf("Enter Your Name : ");
+            fgets(owner_name , sizeof(buffer) , stdin);
+
+            for(int i = 0 ; i < MAX_VEHICLES ; i++)
+            {
+                if(strcmp(Vehicles[i].Owner_Name , owner_name) == 0)
+                {
+                    printf("Vehicle found in the System.\n");
+                    return;
+                }
+            }
+            
+            printf("Vehicle not found in the System.\n");
+            break;            
+        }
+        default : 
+        {
+            printf("Invalid Input!!\nWe have only 3 Search Methods\n");
             break;
         }
     }
-
-    if (!found) {
-        printf("Vehicle not found.\n");
-    }
 }
-*/
-
-
-
-
-/*
-void edit_vehicle(int id) 
-{
-  for (int i = 0; i < MAX_SLOTS; i++) 
-  {
-    if (Vehicles[i].ID == id) {
-
-      printf("Enter new owner name: ");
-      scanf("%s", Vehicles[i].Owner_Name);
-      printf("Data updated successfully!\n");
-      return;
-    }
-  }
-  printf("Vehicle with ID %d not found.\n", id);
-}
-
-void remove_vehicle(int id) {
-  for (int i = 0; i < MAX_SLOTS; i++) {
-    if (Vehicles[i].ID == id) {
-      Vehicles[i].ID = 0;
-      Vehicles[i].Owner_Name[0] = '\0';
-      printf("Vehicle removed successfully!\n");
-      return;
-    }
-  }
-  printf("Vehicle with ID %d not found.\n", id);
-}
-
-void assign_slot(int id, char name[]) {
-  for (int i = 0; i < MAX_SLOTS; i++) {
-    if (Vehicles[i].ID == 0) {
-      Vehicles[i].ID = id;
-      strcpy(Vehicles[i].Owner_Name, name);
-      printf("Vehicle assigned to slot %d successfully!\n", i);
-      return;
-    }
-  }
-  printf("Sorry, no empty slots available!\n");
-}
-
-void calculate_fees(int id) {
-  for (int i = 0; i < MAX_SLOTS; i++) {
-    if (Vehicles[i].ID == id) {
-      int hours = 5;
-      int rate = 10;
-      int total = hours * rate;
-      printf("Total fees for vehicle %d is: %d EGP\n", id, total);
-      return;
-    }
-  }
-  printf("Vehicle not found!\n");
-}
-
-//Displays an overview of the parking lot, including total slots, occupied slots, available slots, and occupancy percentage.
-void display_parking_overview() {
-    int occupied_count = 0;
-    int total_slots = MAX_SLOTS; 
-
-    for (int i = 0; i < Count_Vehicles; i++) {
-        if (Vehicles[i].Parking_Status == 1) {
-            occupied_count++;
-        }
-    }
-
-    printf("\n=== Parking Overview ===\n");
-    printf("Total slots: %d\n", total_slots);
-    printf("Occupied slots: %d\n", occupied_count);
-    printf("Available slots: %d\n", total_slots - occupied_count);
-    printf("Occupancy percentage: %.2f%%\n", ((float)occupied_count / total_slots) * 100);
-    printf("========================\n");
-}
-
-
-
-
-//Searches about vehicle .
-void search_about_vehicle() {
-    char search_input[50];
-    int found = 0;
-
-    printf("Enter Vehicle ID or Plate Number to search: ");
-    fgets(search_input, sizeof(search_input), stdin);
-    search_input[strcspn(search_input, "\n")] = 0;
-
-    for (int i = 0; i < Count_Vehicles ; i++) {
-        if (atoi(search_input) == Vehicles[i].Id || strcmp(search_input, vehicles[i].plate_number) == 0) {
-            printf("Vehicle Found!\n");
-            print_Vehicle_Data(Vehicles[i]);
-            found = 1;
-            break;
-        }
-    }
-
-    if (!found) {
-        printf("Vehicle not found.\n");
-    }
-}
-*/
