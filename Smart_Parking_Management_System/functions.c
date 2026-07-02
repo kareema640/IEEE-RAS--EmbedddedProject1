@@ -37,6 +37,11 @@ void load_data()
     char buffer[MAX_INPUT_SIZE];
     Data_File = fopen("data_file.txt" , "r");
 
+    if (Data_File == NULL) 
+    {
+        return;
+    }
+
     if(fgets(buffer , sizeof(buffer) , Data_File))
         Count_Vehicles = atoi(buffer);
 
@@ -91,6 +96,7 @@ void assign_slot()
         {
             vehicle_place = i;
             found_id = 1;
+            break;
         }
     }
 
@@ -131,13 +137,10 @@ void assign_slot()
         return;
     }
 
-    for(int i = 0 ; i < MAX_SLOTS ; i++)
+    if(Parking_Slots[vehicle_slot - 1] == 1)
     {
-        if(Parking_Slots[vehicle_slot - 1] == 1)
-        {
-            printf("Sorry!!\nThis Place is not available.\n");
-            return;
-        }
+        printf("Sorry!!\nThis Place is not available.\n");
+        return;
     }
 
     Parking_Slots[vehicle_slot - 1] = 1;
@@ -147,6 +150,7 @@ void assign_slot()
 
     Count_Vehicles_Parked++;
 
+    save_data();
     printf("Vehicle Parked successfully!\n");
 }
 
@@ -182,6 +186,7 @@ void release_slot()
 
             Count_Vehicles_Parked--;
 
+            save_data();
             printf("Vehicle Released successfully!\n");
             return;
         }
@@ -193,8 +198,9 @@ void release_slot()
 //Adds a new vehicle to the parking system and stores its data.
 void add_vehicle()
 {
-    char buffer[MAX_INPUT_SIZE];
     int id;
+    int vehicle_place = -1;
+    char buffer[MAX_INPUT_SIZE];
 
     if(Count_Vehicles >= MAX_VEHICLES)
     {
@@ -219,28 +225,33 @@ void add_vehicle()
             printf("Your Car is already there.");
             return;
         }
+        if (Vehicles[i].ID == 0 && vehicle_place == -1) 
+        {
+            vehicle_place = i;
+        }
     }
 
-    Vehicles[Count_Vehicles].ID = id;
+    Vehicles[vehicle_place].ID = id;
 
     printf("Enter Your Name : ");
-    fgets(Vehicles[Count_Vehicles].Owner_Name , MAX_INPUT_SIZE , stdin);
+    fgets(Vehicles[vehicle_place].Owner_Name , MAX_INPUT_SIZE , stdin);
 
     printf("Enter Your Plate_Number : ");
-    fgets(Vehicles[Count_Vehicles].Plate_Number , MAX_INPUT_SIZE , stdin);
+    fgets(Vehicles[vehicle_place].Plate_Number , MAX_INPUT_SIZE , stdin);
 
     printf("Enter Your Vehicle_Type : ");
-    fgets(Vehicles[Count_Vehicles].Vehicle_Type , MAX_INPUT_SIZE , stdin);
+    fgets(Vehicles[vehicle_place].Vehicle_Type , MAX_INPUT_SIZE , stdin);
 
     printf("Enter Your Vehicle_Color : ");
-    fgets(Vehicles[Count_Vehicles].Vehicle_Color , MAX_INPUT_SIZE , stdin);
+    fgets(Vehicles[vehicle_place].Vehicle_Color , MAX_INPUT_SIZE , stdin);
 
-    Vehicles[Count_Vehicles].Slot_Number = 0;
-    Vehicles[Count_Vehicles].Parking_Status = 0;
-    Vehicles[Count_Vehicles].Entry_Time = 0;
+    Vehicles[vehicle_place].Slot_Number = 0;
+    Vehicles[vehicle_place].Parking_Status = 0;
+    Vehicles[vehicle_place].Entry_Time = 0;
 
     Count_Vehicles++;
 
+    save_data();
     printf("Vehicle added successfully!\n");
 }
 
@@ -340,6 +351,7 @@ void edit_vehicle()
             printf("Enter New Vehicle_Color : ");
             fgets(Vehicles[i].Vehicle_Color , MAX_INPUT_SIZE , stdin);
 
+            save_data();
             printf("Data updated successfully!\n");
             return;
         }
@@ -369,10 +381,10 @@ void remove_vehicle()
         if (Vehicles[i].ID == id) 
         {
             Vehicles[i].ID = 0;
-            strcpy(Vehicles[i].Plate_Number , "\0");
-            strcpy(Vehicles[i].Vehicle_Type , "\0");
-            strcpy(Vehicles[i].Owner_Name , "\0");
-            strcpy(Vehicles[i].Vehicle_Color , "\0");
+            strcpy(Vehicles[i].Plate_Number , "0");
+            strcpy(Vehicles[i].Vehicle_Type , "0");
+            strcpy(Vehicles[i].Owner_Name , "0");
+            strcpy(Vehicles[i].Vehicle_Color , "0");
 
             if(Vehicles[i].Parking_Status)
             {
@@ -385,6 +397,7 @@ void remove_vehicle()
 
             Count_Vehicles--;
 
+            save_data();
             printf("Vehicle removed successfully!\n");
             return;
         }
@@ -503,11 +516,11 @@ void search_about_vehicle()
         case 2 :
         {
             printf("Enter Your Plate Number : ");
-            fgets(plate_number , sizeof(buffer) , stdin);
+            fgets(plate_number , sizeof(plate_number) , stdin);
 
             for(int i = 0 ; i < MAX_VEHICLES ; i++)
             {
-                if(strcmp(Vehicles[i].Plate_Number, plate_number) == 0)
+                if(Vehicles[i].ID != 0 && strcmp(Vehicles[i].Plate_Number, plate_number) == 0)
                 {
                     printf("Vehicle found in the System.\n");
                     return;
@@ -520,11 +533,11 @@ void search_about_vehicle()
         case 3 :
         {
             printf("Enter Your Name : ");
-            fgets(owner_name , sizeof(buffer) , stdin);
+            fgets(owner_name , sizeof(owner_name) , stdin);
 
             for(int i = 0 ; i < MAX_VEHICLES ; i++)
             {
-                if(strcmp(Vehicles[i].Owner_Name , owner_name) == 0)
+                if(Vehicles[i].ID != 0 && strcmp(Vehicles[i].Owner_Name , owner_name) == 0)
                 {
                     printf("Vehicle found in the System.\n");
                     return;
