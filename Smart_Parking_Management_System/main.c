@@ -78,7 +78,6 @@ int main()
                 return 0;
             }
         }
-
     }
 
     save_data();
