@@ -44,7 +44,6 @@ void load_data()
 
     if(fgets(buffer , sizeof(buffer) , Data_File))
         Count_Vehicles = atoi(buffer);
-
     if(fgets(buffer , sizeof(buffer) , Data_File))
         Count_Vehicles_Parked = atoi(buffer);
 
